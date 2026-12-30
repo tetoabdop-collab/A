@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>داري كلين المختار</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;font-family:tahoma,sans-serif;background:#eef4f1;color:#111827}
+    .top{background:#064e3b;color:#fff;padding:26px 16px;text-align:center}
+    .top h1{margin:0 0 6px;font-size:26px}
+    .top p{margin:0 0 14px;opacity:.92}
+    .bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .pill{background:#fff;color:#064e3b;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px}
+    .pill.go{background:#22c55e;color:#fff}
+    .wrap{max-width:700px;margin:18px auto;padding:0 12px;display:grid;gap:12px}
+    .box{background:#fff;border-radius:12px;padding:16px;border:1px solid #d1fae5}
+    .box h2{margin:0 0 10px;font-size:18px;color:#064e3b}
+    .row{display:grid;gap:8px}
+    input,select,button{width:100%;padding:10px 12px;border-radius:8px;border:1px solid #cbd5e1;font:inherit}
+    button{background:#064e3b;color:#fff;border:0;font-weight:700;cursor:pointer}
+    .note{font-size:13px;color:#475569;min-height:18px}
+    .foot{text-align:center;color:#475569;font-size:13px;padding:14px}
+  </style>
+</head>
+<body>
+  <div class="top">
+    <h1>داري كلين المختار</h1>
+    <p>35 سكة الحبانبة، الدرب الأحمر، القاهرة</p>
+    <div class="bar">
+      <a class="pill go" id="waTop" target="_blank" rel="noopener">واتساب</a>
+      <a class="pill" id="telTop">اتصال</a>
+      <a class="pill" href="https://www.youtube.com/@abdop123" target="_blank" rel="noopener">يوتيوب</a>
+      <a class="pill" href="https://www.youtube.com/@abdop123/shorts" target="_blank" rel="noopener">Shorts</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="box">
+      <h2>الخدمات</h2>
+      <div>تنظيف وتعقيم المنازل • السجاد والمفروشات • الشركات والمكاتب</div>
+    </div>
+
+    <form class="box" id="orderForm">
+      <h2>حجز سريع</h2>
+      <div class="row">
+        <input id="fName" placeholder="الاسم" required>
+        <input id="fArea" placeholder="المنطقة" required>
+        <select id="fType">
+          <option>تنظيف شقة</option>
+          <option>سجاد ومفروشات</option>
+          <option>مكتب أو شركة</option>
+        </select>
+        <button type="submit">إرسال على واتساب</button>
+      </div>
+    </form>
+
+    <div class="box">
+      <h2>العنوان</h2>
+      <div id="addr">35 سكة الحبانبة، الدرب الأحمر، محافظة القاهرة</div>
+      <div style="margin-top:8px"><button type="button" id="copyAddr">نسخ العنوان</button></div>
+      <div class="note" id="msg"></div>
+    </div>
+  </div>
+
+  <div class="foot">داري كلين المختار • <span id="yr">2026</span></div>
+
+  <script>
+    (function(){
+      var num = "20XXXXXXXXXX";
+      var base = "https://wa.me/" + num + "?text=";
+      var hello = encodeURIComponent("أهلاً عم مختار، أريد الاستفسار عن داري كلين المختار.");
+      document.getElementById("waTop").href = base + hello;
+      document.getElementById("telTop").href = "tel:+" + num;
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      document.getElementById("orderForm").onsubmit = function(e){
+        e.preventDefault();
+        var n = document.getElementById("fName").value.trim();
+        var a = document.getElementById("fArea").value.trim();
+        var t = document.getElementById("fType").value;
+        var txt = "طلب حجز - داري كلين المختار\nالاسم: " + n + "\nالمنطقة: " + a + "\nالخدمة: " + t;
+        window.open(base + encodeURIComponent(txt), "_blank", "noopener");
+      };
+
+      document.getElementById("copyAddr").onclick = function(){
+        var text = document.getElementById("addr").textContent;
+        var out = document.getElementById("msg");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(function(){ out.textContent = "تم النسخ."; }).catch(function(){ out.textContent = text; });
+        } else {
+          out.textContent = text;
+        }
+      };
+    })();
+  </script>
+</body>
+</
+
+  
